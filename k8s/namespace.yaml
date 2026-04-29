@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pii-proxy
+  labels:
+    app: pii-proxy
+    environment: production

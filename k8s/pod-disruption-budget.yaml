@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pii-proxy-pdb
+  namespace: pii-proxy
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: pii-proxy

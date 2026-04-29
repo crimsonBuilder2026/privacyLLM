@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pii-proxy-config
+  namespace: pii-proxy
+data:
+  # Redis Configuration
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  REDIS_DB: "0"
+  
+  # Spacy Model
+  SPACY_MODEL: "en_core_web_lg"
+  
+  # LLM Configuration (Ollama)
+  LLM_BASE_URL: "http://ollama:11434"
+  LLM_MODEL: "llama3"
+  LLM_TIMEOUT: "60"
+  
+  # API Configuration
+  DEBUG: "False"
+  
+  # Application Settings
+  LOG_LEVEL: "INFO"
+  WORKERS: "4"

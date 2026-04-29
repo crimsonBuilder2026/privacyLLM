@@ -1,0 +1,36 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: pii-proxy
+
+resources:
+- namespace.yaml
+- configmap.yaml
+- secret.yaml
+- serviceaccount.yaml
+- redis-deployment.yaml
+- redis-service.yaml
+- deployment.yaml
+- service.yaml
+- hpa.yaml
+- pod-disruption-budget.yaml
+
+# Common labels applied to all resources
+commonLabels:
+  app.kubernetes.io/name: pii-proxy
+  app.kubernetes.io/instance: production
+  app.kubernetes.io/managed-by: kustomize
+
+# Common annotations
+commonAnnotations:
+  app.kubernetes.io/description: "PII-aware LLM proxy microservice"
+  app.kubernetes.io/version: "1.0.0"
+
+# Image replacement (override with your registry)
+images:
+- name: pii-proxy
+  newName: pii-proxy
+  newTag: latest
+- name: redis
+  newName: redis
+  newTag: "7-alpine"
